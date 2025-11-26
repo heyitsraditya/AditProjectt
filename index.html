@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Projects & Games</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #2a2a2a;
+        color: #fff;
+        font-family: "Arial", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        z-index: 1000;
+        background: rgba(42, 42, 42, 0.8);
+        backdrop-filter: blur(10px);
+      }
+
+      .logo {
+        font-size: 1.2rem;
+        font-weight: 900;
+        letter-spacing: 2px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #888;
+      }
+
+      /* Section Styling */
+      section {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 100px 40px;
+        position: relative;
+        background-color: #1a1a1a;
+        margin-bottom: 20px;
+      }
+
+      .section-number {
+        position: absolute;
+        left: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+        writing-mode: vertical-rl;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        color: #666;
+      }
+
+      .scroll-indicator {
+        position: absolute;
+        right: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+        writing-mode: vertical-rl;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        color: #666;
+      }
+
+      /* Hero Section */
+      .hero-title {
+        font-size: 5rem;
+        font-weight: 900;
+        letter-spacing: 10px;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+        color: #888;
+        text-align: center;
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+      }
+
+      .view-button {
+        padding: 15px 40px;
+        background: transparent;
+        border: 2px solid #fff;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .view-button:hover {
+        background: #fff;
+        color: #1a1a1a;
+      }
+
+      /* Games Section */
+      .games-section {
+        background-color: #252525;
+      }
+
+      .games-preview {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 60px;
+        overflow: hidden;
+        justify-content: center;
+        flex-wrap: wrap;
+        max-width: 1200px;
+      }
+
+      .game-preview-img {
+        width: 250px;
+        height: 150px;
+        background: #333;
+        border: 1px solid #444;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .game-preview-img:hover {
+        transform: translateY(-5px);
+        border-color: #666;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .section-title {
+        font-size: 3rem;
+        font-weight: 900;
+        letter-spacing: 8px;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .section-description {
+        text-align: center;
+        color: #888;
+        max-width: 600px;
+        margin-bottom: 40px;
+        line-height: 1.6;
+      }
+
+      /* Contact Section */
+      .contact-section {
+        background-color: #1f1f1f;
+      }
+
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        max-width: 1200px;
+        width: 100%;
+      }
+
+      .contact-info h2 {
+        font-size: 2.5rem;
+        font-weight: 900;
+        letter-spacing: 4px;
+        margin-bottom: 30px;
+      }
+
+      .contact-info p {
+        color: #888;
+        line-height: 1.8;
+        margin-bottom: 50px;
+      }
+
+      .contact-details {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .contact-item {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .contact-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #666;
+      }
+
+      .contact-value {
+        color: #fff;
+        font-size: 1rem;
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .contact-form h2 {
+        font-size: 2rem;
+        font-weight: 900;
+        letter-spacing: 4px;
+        margin-bottom: 10px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .form-group label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #888;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #444;
+        color: #fff;
+        padding: 10px 0;
+        font-size: 1rem;
+        font-family: "Arial", sans-serif;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-bottom-color: #fff;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .submit-button {
+        padding: 15px 40px;
+        background: transparent;
+        border: 2px solid #fff;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        align-self: flex-start;
+      }
+
+      .submit-button:hover {
+        background: #fff;
+        color: #1a1a1a;
+      }
+
+      /* Card List Styling */
+      .card-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        margin-bottom: 40px;
+        max-width: 1200px;
+      }
+
+      .card {
+        background-color: #1a1a1a;
+        border: 2px solid #333;
+        border-radius: 8px;
+        padding: 30px;
+        width: calc(20% - 16px);
+        min-width: 180px;
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: #fff;
+      }
+
+      .card:hover {
+        background-color: #2a2a2a;
+        border-color: #555;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+      }
+
+      .card h3 {
+        font-size: 1.1rem;
+        font-weight: 900;
+        text-align: center;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      /* Full width card for single project */
+      .card-list .card:only-child {
+        width: 100%;
+        max-width: 1200px;
+        height: 180px;
+      }
+
+      .card-list .card:only-child h3 {
+        font-size: 1.5rem;
+      }
+
+      @media (max-width: 1200px) {
+        .card {
+          width: calc(33.333% - 14px);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .card {
+          width: calc(50% - 10px);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 3rem;
+          letter-spacing: 5px;
+        }
+
+        .section-title {
+          font-size: 2rem;
+          letter-spacing: 4px;
+        }
+
+        .contact-container {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        nav {
+          padding: 20px;
+        }
+
+        .nav-links {
+          gap: 15px;
+        }
+
+        .section-number,
+        .scroll-indicator {
+          display: none;
+        }
+
+        .card {
+          width: calc(100% - 10px);
+          min-width: unset;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">A</div>
+      <div class="nav-links">
+        <a href="#games">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="section-number">01</div>
+      <h1 class="hero-title">PROJECTS</h1>
+      <p class="hero-subtitle">MY WEB PROJECTS & GAMES</p>
+      <button
+        class="view-button"
+        onclick="document.getElementById('games').scrollIntoView({behavior: 'smooth'})"
+      >
+        VIEW PROJECTS
+      </button>
+      <div class="scroll-indicator">SCROLL</div>
+    </section>
+
+    <section id="games" class="games-section">
+      <div class="section-number">02</div>
+
+      <h2 class="section-title">MY GAMES</h2>
+      <p class="section-description">
+        Kumpulan game interaktif yang telah saya kembangkan menggunakan berbagai
+        teknologi web modern.
+      </p>
+      <button
+        class="view-button"
+        onclick="document.querySelector('.card-list').style.display = document.querySelector('.card-list').style.display === 'none' ? 'flex' : 'none'"
+      >
+        VIEW ALL GAMES
+      </button>
+
+      <div class="card-list" style="display: none; margin-top: 40px">
+        <a
+          href="https://star-game-web.netlify.app/"
+          class="card"
+          target="_blank"
+        >
+          <h3>Collecting Stars</h3>
+        </a>
+
+        <a
+          href="https://corona-buster-games.netlify.app/"
+          class="card"
+          target="_blank"
+        >
+          <h3>Corona Busters</h3>
+        </a>
+
+        <a
+          href="https://math-fighter-games.netlify.app/"
+          class="card"
+          target="_blank"
+        >
+          <h3>Math Fighter</h3>
+        </a>
+
+        <a
+          href="https://buah-apel-game.netlify.app/"
+          class="card"
+          target="_blank"
+        >
+          <h3>Apple Falls Game</h3>
+        </a>
+
+        <a href="https://river-clean.netlify.app/" class="card" target="_blank">
+          <h3>River Cleanlines</h3>
+        </a>
+      </div>
+
+      <div class="scroll-indicator">SCROLL</div>
+    </section>
+
+    <section class="games-section" style="background-color: #1f1f1f">
+      <div class="section-number">03</div>
+
+      <h2 class="section-title">WEBSITE PROJECTS</h2>
+      <p class="section-description">
+        Koleksi website yang telah saya buat dengan desain modern dan
+        fungsionalitas optimal.
+      </p>
+      <button
+        class="view-button"
+        onclick="document.querySelector('.website-card-list').style.display = document.querySelector('.website-card-list').style.display === 'none' ? 'flex' : 'none'"
+      >
+        VIEW ALL PROJECTS
+      </button>
+
+      <div
+        class="card-list website-card-list"
+        style="display: none; margin-top: 40px"
+      >
+        <a
+          href="https://scoots-vespa.netlify.app/"
+          class="card"
+          target="_blank"
+        >
+          <h3>Scoots</h3>
+        </a>
+      </div>
+
+      <div class="scroll-indicator">SCROLL</div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="section-number">04</div>
+      <div class="contact-info" style="max-width: 600px; text-align: center">
+        <h2>ABOUT ME</h2>
+        <p>
+          Saya adalah web developer yang passionate dalam membuat game dan
+          website interaktif. Jangan ragu untuk menghubungi saya.
+        </p>
+
+        <div class="contact-details" style="align-items: center">
+          <div class="contact-item">
+            <span class="contact-label">PHONE</span>
+            <span class="contact-value">081337549097</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">E-MAIL</span>
+            <span class="contact-value">igederadityaanandaputra@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">INSTAGRAM</span>
+            <span class="contact-value">@deradityaa_</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">ADDRESS</span>
+            <span class="contact-value">Sukawati, Gianyar, Bali</span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator">TOP</div>
+    </section>
+  </body>
+</html>
